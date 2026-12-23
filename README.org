@@ -57,7 +57,7 @@ Sky in RGB: 135, 206, 235.
 Note that setting a new value for any slot in the body of =LET-SLOT-READERS= would affect the local binding only, not the actual slot.
 
 *** Using Specialized Macro Generators (e.g. =define-with-slot-accessors=)
-In case we're not content with the generic macros LET-SLOT-VALUES and LET-SLOT-READERS, we may define macros that are specialized for specific classes. Let's define a specialized access macro for the same class:
+In case we're not content with the generic macros (WITH-SLOTS, WITH-ACCESSORS, LET-SLOT-VALUES or LET-SLOT-READERS), we may define macros that are specialized for specific classes. Let's define a specialized access macro for the same class:
 
 #+begin_src lisp
 (define-with-slot-accessors rgb)
@@ -153,3 +153,4 @@ Or
 The following are a few changes/enhancements that are being considered:
 - Allow introspection, even when the arguments are specified manually, for validation (ensuring the manual arguments are valid).
 - Support positional arguments in the generated macros (might be preferable in some cases, for brevity)
+- Some test cases of minor importance could be added (besides of course updating test cases for the above TODOs)

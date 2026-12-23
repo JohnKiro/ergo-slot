@@ -1,17 +1,17 @@
 
 # Table of Contents
 
-1.  [Ergo-Slot  - Ergonomics utilities for CLOS Slots.](#org863f789)
-    1.  [Usage](#org61f46ea)
-        1.  [Preparations](#org8141155)
-        2.  [Using `LET-SLOT-READERS`](#orgf210e76)
-        3.  [Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)](#orgd18a707)
-        4.  [Customizing the Specialized Macro](#org2183c60)
-    2.  [Installation](#orgb99de49)
-    3.  [](#orgcae8871)
+1.  [Ergo-Slot  - Ergonomics utilities for CLOS Slots.](#org87e347c)
+    1.  [Usage](#org99360fb)
+        1.  [Preparations](#orgb7bcce4)
+        2.  [Using `LET-SLOT-READERS`](#org9fac75c)
+        3.  [Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)](#org11afe9b)
+        4.  [Customizing the Specialized Macro](#org31e438f)
+    2.  [Installation](#org099b482)
+    3.  [](#org897cc35)
 
 
-<a id="org863f789"></a>
+<a id="org87e347c"></a>
 
 # Ergo-Slot  - Ergonomics utilities for CLOS Slots.
 
@@ -31,7 +31,7 @@ The system provides the following macros:
 These macros allow defining specialized `LET-...` and `WITH-...` macros for slots, where the actual slots are visible as keyword arguments to assign to them either local bindings or local symbol macros (depending on the macro type). This could arguably be more ergonomic than using the plain versions, as the arguments are validated, and editors typically show expected arguments (e.g. Slime/Sly in Emacs' echo area).
 
 
-<a id="org61f46ea"></a>
+<a id="org99360fb"></a>
 
 ## Usage
 
@@ -40,7 +40,7 @@ Rather than providing detailed description of the usage here, I refer the user t
 In this area, I'll provide an overview of how the utilities could be handy.
 
 
-<a id="org8141155"></a>
+<a id="orgb7bcce4"></a>
 
 ### Preparations
 
@@ -60,7 +60,7 @@ Using the `ergo-slot` package:
     (use-package :ergo-slot)
 
 
-<a id="orgf210e76"></a>
+<a id="org9fac75c"></a>
 
 ### Using `LET-SLOT-READERS`
 
@@ -76,11 +76,11 @@ The output:
 Note that setting a new value for any slot in the body of `LET-SLOT-READERS` would affect the local binding only, not the actual slot.
 
 
-<a id="orgd18a707"></a>
+<a id="org11afe9b"></a>
 
 ### Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)
 
-In case we're not content with the generic macros LET-SLOT-VALUES and LET-SLOT-READERS, we may define macros that are specialized for specific classes. Let's define a specialized access macro for the same class:
+In case we're not content with the generic macros (WITH-SLOTS, WITH-ACCESSORS, LET-SLOT-VALUES or LET-SLOT-READERS), we may define macros that are specialized for specific classes. Let's define a specialized access macro for the same class:
 
     (define-with-slot-accessors rgb)
 
@@ -103,7 +103,7 @@ And the output:
     Sky in RGB (after): 145, 206, 225.
     NIL
 
-<div class="note" id="orgda5c0ca">
+<div class="note" id="org1d23fd2">
 <p>
 Note that <code>DEFINE-WITH-SLOT-ACCESSORS</code> used introspection (via <b>CLOSER-MOP</b>) conveniently in order to determine the slots and hence generate the <code>WITH-RGB-SLOT-ACCESSORS</code> macro with corresponding arguments.
 </p>
@@ -111,7 +111,7 @@ Note that <code>DEFINE-WITH-SLOT-ACCESSORS</code> used introspection (via <b>CLO
 </div>
 
 
-<a id="org2183c60"></a>
+<a id="org31e438f"></a>
 
 ### Customizing the Specialized Macro
 
@@ -144,7 +144,7 @@ The output:
     Red and green components in sky's color: 145, 206.
     NIL
 
-<div class="note" id="orgf2da339">
+<div class="note" id="org1082bd6">
 <p>
 Note that there are a few other possible customizations that are explained in the docstrings and demonstrated in the test cases, these include:
 </p>
@@ -158,7 +158,7 @@ Note that there are a few other possible customizations that are explained in th
 </div>
 
 
-<a id="orgb99de49"></a>
+<a id="org099b482"></a>
 
 ## Installation
 
@@ -171,7 +171,7 @@ Or
     (asdf:load-system "ergo-slot")
 
 
-<a id="orgcae8871"></a>
+<a id="org897cc35"></a>
 
 ## TODO 
 
@@ -179,4 +179,5 @@ The following are a few changes/enhancements that are being considered:
 
 -   Allow introspection, even when the arguments are specified manually, for validation (ensuring the manual arguments are valid).
 -   Support positional arguments in the generated macros (might be preferable in some cases, for brevity)
+-   Some test cases of minor importance could be added (besides of course updating test cases for the above TODOs)
 
