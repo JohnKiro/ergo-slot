@@ -19,4 +19,5 @@
                 :components
                 ((:file "ergo-slot-tests"))))
   :description "Test system for ergo-slot"
-  :perform (test-op (o c) (uiop:symbol-call :fiveam '#:run! 'ergo-slot/tests::ergo-slot)))
+  :perform (test-op (o c) (uiop:symbol-call :fiveam '#:run! (uiop:find-symbol* "ERGO-SLOT"
+                                                                               :ergo-slot/tests))))
