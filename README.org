@@ -14,6 +14,19 @@ The system provides the following macros:
 
 These macros allow defining specialized =LET-...= and =WITH-...= macros for slots, where the actual slots are visible as keyword arguments to assign to them either local bindings or local symbol macros (depending on the macro type). This could arguably be more ergonomic than using the plain versions, as the arguments are validated, and editors typically show expected arguments (e.g. Slime/Sly in Emacs' echo area).
 
+** Installation
+As of now, the system is not available on any package manager. The installation is as usual: download or clone the Github repository, place it where Quicklisp/ASDF could find it, then load it as usual, using either Quicklisp or ASDF:
+
+#+begin_example
+(ql:quickload "ergo-slot")
+#+end_example
+
+Or
+
+#+begin_example
+(asdf:load-system "ergo-slot")
+#+end_example
+
 ** Usage
 Rather than providing detailed description of the usage here, I refer the user to the *docstrings* of the above macros, besides that of the helper macro *=DEFINE-SLOT-ACCESS-MACRO=* (which captures the common code pattern of the above =DEFINE-...= macros). Also the *unit tests* provide extensive examples of use for each macro.
 
@@ -135,18 +148,19 @@ Note that there are a few other possible customizations that are explained in th
 #+end_note
 
 
-** Installation
-As of now, the system is not available on any package manager. The installation is as usual: download or clone the Github repository, place it where Quicklisp/ASDF could find it, then load it as usual, using either Quicklisp or ASDF:
+** Running the Test Cases
 
-#+begin_example
-(ql:quickload "ergo-slot")
-#+end_example
+To run the test cases, run either:
 
-Or
+#+begin_src lisp
+  (asdf:test-system 'ergo-slot)
+#+end_src
 
-#+begin_example
-(asdf:load-system "ergo-slot")
-#+end_example
+or
+
+#+begin_src lisp
+  (fiveam:run! 'ergo-slot/tests::ergo-slot)
+#+end_src
 
 ** TODO
 

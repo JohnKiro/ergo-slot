@@ -1,17 +1,18 @@
 
 # Table of Contents
 
-1.  [Ergo-Slot  - Ergonomics utilities for CLOS Slots.](#org87e347c)
-    1.  [Usage](#org99360fb)
-        1.  [Preparations](#orgb7bcce4)
-        2.  [Using `LET-SLOT-READERS`](#org9fac75c)
-        3.  [Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)](#org11afe9b)
-        4.  [Customizing the Specialized Macro](#org31e438f)
-    2.  [Installation](#org099b482)
-    3.  [](#org897cc35)
+1.  [Ergo-Slot  - Ergonomics utilities for CLOS Slots.](#org2c0bafc)
+    1.  [Installation](#orgc706a2a)
+    2.  [Usage](#orgdd07286)
+        1.  [Preparations](#org62a7310)
+        2.  [Using `LET-SLOT-READERS`](#org663ae9b)
+        3.  [Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)](#orgb72c54a)
+        4.  [Customizing the Specialized Macro](#orgdc8166d)
+    3.  [Running the Test Cases](#org4752cd7)
+    4.  [](#orgba31a5d)
 
 
-<a id="org87e347c"></a>
+<a id="org2c0bafc"></a>
 
 # Ergo-Slot  - Ergonomics utilities for CLOS Slots.
 
@@ -31,7 +32,20 @@ The system provides the following macros:
 These macros allow defining specialized `LET-...` and `WITH-...` macros for slots, where the actual slots are visible as keyword arguments to assign to them either local bindings or local symbol macros (depending on the macro type). This could arguably be more ergonomic than using the plain versions, as the arguments are validated, and editors typically show expected arguments (e.g. Slime/Sly in Emacs' echo area).
 
 
-<a id="org99360fb"></a>
+<a id="orgc706a2a"></a>
+
+## Installation
+
+As of now, the system is not available on any package manager. The installation is as usual: download or clone the Github repository, place it where Quicklisp/ASDF could find it, then load it as usual, using either Quicklisp or ASDF:
+
+    (ql:quickload "ergo-slot")
+
+Or
+
+    (asdf:load-system "ergo-slot")
+
+
+<a id="orgdd07286"></a>
 
 ## Usage
 
@@ -40,7 +54,7 @@ Rather than providing detailed description of the usage here, I refer the user t
 In this area, I'll provide an overview of how the utilities could be handy.
 
 
-<a id="orgb7bcce4"></a>
+<a id="org62a7310"></a>
 
 ### Preparations
 
@@ -60,7 +74,7 @@ Using the `ergo-slot` package:
     (use-package :ergo-slot)
 
 
-<a id="org9fac75c"></a>
+<a id="org663ae9b"></a>
 
 ### Using `LET-SLOT-READERS`
 
@@ -76,7 +90,7 @@ The output:
 Note that setting a new value for any slot in the body of `LET-SLOT-READERS` would affect the local binding only, not the actual slot.
 
 
-<a id="org11afe9b"></a>
+<a id="orgb72c54a"></a>
 
 ### Using Specialized Macro Generators (e.g. `define-with-slot-accessors`)
 
@@ -103,7 +117,7 @@ And the output:
     Sky in RGB (after): 145, 206, 225.
     NIL
 
-<div class="note" id="org1d23fd2">
+<div class="note" id="orgcb3181b">
 <p>
 Note that <code>DEFINE-WITH-SLOT-ACCESSORS</code> used introspection (via <b>CLOSER-MOP</b>) conveniently in order to determine the slots and hence generate the <code>WITH-RGB-SLOT-ACCESSORS</code> macro with corresponding arguments.
 </p>
@@ -111,7 +125,7 @@ Note that <code>DEFINE-WITH-SLOT-ACCESSORS</code> used introspection (via <b>CLO
 </div>
 
 
-<a id="org31e438f"></a>
+<a id="orgdc8166d"></a>
 
 ### Customizing the Specialized Macro
 
@@ -144,7 +158,7 @@ The output:
     Red and green components in sky's color: 145, 206.
     NIL
 
-<div class="note" id="org1082bd6">
+<div class="note" id="org4f97933">
 <p>
 Note that there are a few other possible customizations that are explained in the docstrings and demonstrated in the test cases, these include:
 </p>
@@ -158,20 +172,20 @@ Note that there are a few other possible customizations that are explained in th
 </div>
 
 
-<a id="org099b482"></a>
+<a id="org4752cd7"></a>
 
-## Installation
+## Running the Test Cases
 
-As of now, the system is not available on any package manager. The installation is as usual: download or clone the Github repository, place it where Quicklisp/ASDF could find it, then load it as usual, using either Quicklisp or ASDF:
+To run the test cases, run either:
 
-    (ql:quickload "ergo-slot")
+    (asdf:test-system 'ergo-slot)
 
-Or
+or
 
-    (asdf:load-system "ergo-slot")
+    (fiveam:run! 'ergo-slot/tests::ergo-slot)
 
 
-<a id="org897cc35"></a>
+<a id="orgba31a5d"></a>
 
 ## TODO 
 
