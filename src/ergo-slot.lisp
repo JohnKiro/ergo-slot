@@ -53,11 +53,6 @@ Example usage:
       `(,form-name ,bindings ,obj-sym-name
                    ,@body)))
 
-  #+nil
-  (deftype key-source ()
-    "Specifies what to use as key source for the macro keyword arguments."
-    '(or null (member :use-slot-name :use-access-selector-fn)))
-
   (defun prepare-slot-keys-and-access-functions (class-specifier include-inherited-slots-p
                                                  excluded-slots excluded-accesses
                                                  access-selector-fn use-slot-names-as-keys-p)

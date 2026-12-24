@@ -84,20 +84,6 @@ that is present as a reader as well as a SETF writer."
       (class class-specifier)
       (symbol (find-class class-specifier))))
 
-  #+nil
-  (defun retrieve-class-slots (class-specifier &key (include-inherited-slots-p t))
-    "Retrieve list of slot objects for class specified by the `class-specifier` arg. `class-specifier`
-can be either a symbol (class name) or a class object. The `include-inherited-slots-p` flag specifies
-whether to include the inherited slots (default), or only the direct ones."
-    (let* ((class (retrieve-class-from-specifier class-specifier)))
-      ;; classes are normally lazily finalized upon instantiation
-      (c2mop:ensure-finalized class)
-      (let ((classes (if include-inherited-slots-p
-                         (c2mop:class-precedence-list class)
-                         (list class))))
-        (loop for c in classes
-              append (c2mop:class-direct-slots c)))))
-
   (defun retrieve-class-slot-details (class-specifier &key
                                                         (include-inherited-slots-p t)
                                                         (omit-repeated-slots-p t))
@@ -120,37 +106,4 @@ case the slot is repeated, or all instances of that slot."
                                                  :key #'slot-name))
                             (push (make-instance 'slot-details :slot-definition slot-def :class c)
                                   result))))
-        (nreverse result))))
-
-  #+nil
-  (defun retrieve-class-slot-details (class-specifier &key (include-inherited-slots-p t))
-    "Retrieve list of `slot-details` objects for class specified by the `class-specifier` arg.
-`class-specifier` can be either a symbol (class name) or a class object. The `include-inherited-slots-p`
-flag specifies whether to include the inherited slots (default), or only the direct ones."
-    (let* ((class (retrieve-class-from-specifier class-specifier)))
-      ;; classes are normally lazily finalized upon instantiation
-      (c2mop:ensure-finalized class)
-      (let ((classes (if include-inherited-slots-p
-                         (c2mop:class-precedence-list class)
-                         (list class))))
-        (loop for c in classes
-              append (mapcar
-                      (lambda (slot-def)
-                         (make-instance 'slot-details :slot-definition slot-def :class c))
-                      (c2mop:class-direct-slots c))))))
-  
-  ;; for each class in precedence list:
-  ;;  for each slot in class's direct slots:
-  ;;      create a slot-details object, based on slot objects and class
-  ;;   append slot details list to result
-  #+nil
-  (defun retrieve-class-slot-details (class-specifier &key (include-inherited-slots-p t))
-    "Retrieve list of slot-details objects for class specified by the `class-specifier` arg.
-`class-specifier` can be either a symbol (class name) or a class object. The `include-inherited-slots-p`
-flag specifies whether to include the inherited slots (default), or only the direct ones.
-Note: it is very similar to `retrieve-class-slots`, except that it returns `slot-details` objects."
-    (let* ((slots (retrieve-class-slots class-specifier
-                                        :include-inherited-slots-p include-inherited-slots-p)))
-      (mapcar (lambda (slot-def)
-                (make-instance 'slot-details :slot-definition slot-def))
-              slots))))
+        (nreverse result)))))
